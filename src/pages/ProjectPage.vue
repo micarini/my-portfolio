@@ -49,7 +49,10 @@ watchEffect(() => {
     </RouterLink>
 
     <header class="ficha__cabecera">
-      <h1 class="ficha__titulo">
+      <h1
+        class="ficha__titulo"
+        :class="{ 'ficha__titulo--largo': proyecto.titulo.length > 10 }"
+      >
         {{ proyecto.titulo }}
       </h1>
       <p class="ficha__descripcion">
@@ -150,6 +153,11 @@ watchEffect(() => {
   line-height: 0.88;
   letter-spacing: -0.04em;
   color: var(--color-paper);
+  overflow-wrap: break-word;
+}
+
+.ficha__titulo--largo {
+  font-size: clamp(3rem, 6vw, 5.5rem);
 }
 
 .ficha__descripcion {
