@@ -1,5 +1,90 @@
 [
   {
+    "id": 7,
+    "slug": "inku",
+    "titulo": "INKU",
+    "categoria": "Branding",
+    "sector": "Gastronomía",
+    "anio": 2026,
+    "imagen": "/proyectos/inku.webp",
+    "url": "https://inkuomakase.vercel.app/",
+    "destacado": true,
+    "descripcion": "Identidad de marca para un omakase de autor. El manual vive en la web: logotipo, sello, paleta, tipografía, fotografía, aplicaciones y un omakase interactivo para armar tu propia tabla.",
+    "herramientas": ["Figma", "Vite"]
+  },
+  {
+    "id": 8,
+    "slug": "colab-streaming",
+    "titulo": "COLAB Streaming",
+    "categoria": "Branding",
+    "sector": "Streaming",
+    "anio": 2026,
+    "portada": "colab",
+    "url": "",
+    "destacado": false,
+    "equipo": true,
+    "descripcion": "Identidad visual para una plataforma de streaming organizada en cuatro programas: Cover, Collage, Corta y Cosmos. Afiches, vía pública, folleto, stand modular en 3D y piezas para redes.",
+    "herramientas": ["Figma"]
+  },
+  {
+    "id": 9,
+    "slug": "tuppi",
+    "titulo": "Tuppi",
+    "categoria": "Web App",
+    "sector": "Gastronomía",
+    "anio": 2026,
+    "imagen": "/proyectos/tuppi.webp",
+    "url": "https://tuppirecipes.vercel.app/",
+    "destacado": false,
+    "descripcion": "App que sugiere recetas según lo que tenés en casa y las restricciones de cada persona, con cuentas de usuario.",
+    "herramientas": ["Next.js"]
+  },
+  {
+    "id": 10,
+    "slug": "honu-bowls",
+    "titulo": "Honu Bowls",
+    "categoria": "Web App",
+    "sector": "E-commerce",
+    "anio": 2026,
+    "imagen": "/proyectos/honu-bowls.webp",
+    "url": "https://2026-umai-ecommerce.vercel.app/",
+    "destacado": false,
+    "descripcion": "E-commerce de bowls con carrito, favoritos, historial de pedidos y una sección para armar tu propio bowl.",
+    "herramientas": ["Next.js"]
+  },
+  {
+    "id": 11,
+    "slug": "quire",
+    "titulo": "Quire",
+    "categoria": "Web App",
+    "sector": "Lectura",
+    "anio": 2026,
+    "imagen": "/proyectos/quire.webp",
+    "url": "https://bookapp-saas.vercel.app/",
+    "destacado": false,
+    "equipo": true,
+    "descripcion": "App para registrar tus lecturas, con login de Google o mail, y un pitch de producto en Figma.",
+    "herramientas": ["Next.js", "Firebase", "Figma"]
+  },
+  {
+    "id": 6,
+    "titulo": "CodiFun",
+    "categoria": "Branding",
+    "anio": 2026,
+    "imagen": "/proyectos/codifun.png",
+    "url": "https://www.figma.com/proto/MkfCwsJcNIXvHuDlHqpXz9/Pantallas-CodiFun-Final?team_id=1408805131826647852&node-id=488-350&page-id=488%3A349&starting-point-node-id=488%3A413&show-proto-sidebar=1&t=fyPdu1JU2g2vHtnR-1",
+    "destacado": false
+  },
+  {
+    "id": 4,
+    "titulo": "KitchenLogs",
+    "categoria": "Web App",
+    "anio": 2026,
+    "imagen": "/proyectos/kitchenlogs.png",
+    "url": "https://next-kitchenlogs.vercel.app/",
+    "destacado": false
+  },
+  {
     "id": 5,
     "titulo": "Aera",
     "categoria": "Web App",
@@ -18,15 +103,6 @@
     "destacado": false
   },
   {
-    "id": 1,
-    "titulo": "Bauhaus P5",
-    "categoria": "Creative Coding",
-    "anio": 2025,
-    "imagen": "/proyectos/bauhaus-p5.png",
-    "url": "https://bauhaus-p5.vercel.app/",
-    "destacado": true
-  },
-  {
     "id": 3,
     "titulo": "TMDB Explorer",
     "categoria": "Web App",
@@ -36,21 +112,12 @@
     "destacado": false
   },
   {
-    "id": 6,
-    "titulo": "CodiFun",
-    "categoria": "Full Branding",
-    "anio": 2026,
-    "imagen": "/proyectos/codifun.png",
-    "url": "https://www.figma.com/proto/MkfCwsJcNIXvHuDlHqpXz9/Pantallas-CodiFun-Final?team_id=1408805131826647852&node-id=488-350&page-id=488%3A349&starting-point-node-id=488%3A413&show-proto-sidebar=1&t=fyPdu1JU2g2vHtnR-1",
+    "id": 1,
+    "titulo": "Bauhaus P5",
+    "categoria": "Creative Coding",
+    "anio": 2025,
+    "imagen": "/proyectos/bauhaus-p5.png",
+    "url": "https://bauhaus-p5.vercel.app/",
     "destacado": false
-  },
-  {
-    "id": 4,
-    "titulo": "KitchenLogs",
-    "categoria": "Web App",
-    "anio": 2026,
-    "imagen": "/proyectos/kitchenlogs.png",
-    "url": "https://next-kitchenlogs.vercel.app/",
-    "destacado": true
   }
 ]

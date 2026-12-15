@@ -1,53 +1,35 @@
 <script setup>
-import { ref, computed, onMounted } from 'vue';
+import { ref, computed } from 'vue';
 import ProjectCard from '../components/ProjectCard.vue';
 import AsciiPortrait from '../components/AsciiPortrait.vue';
+import { useProyectos } from '../composables/useProyectos.js';
 
-// ── Estado reactivo 
-const loading  = ref(true);
-const error    = ref(null);
-const proyectos = ref([]);
+// ── Datos compartidos (se piden una vez, también los usa la ficha de proyecto)
+const { proyectos, loading, error } = useProyectos();
 
-// ── Filtro activo 
+// ── Filtro activo
 const filtroActivo = ref('Todos');
 
-// ── Computed: categorías únicas extraídas de los datos
+// ── Categorías únicas con su cantidad, en el orden en que aparecen en los datos
 const categorias = computed(() => {
-  // .map() extrae solo el campo categoria de cada proyecto → array con posibles duplicados.
-  // new Set() elimina los duplicados (un Set no puede tener valores repetidos).
-  // [...] convierte el Set de vuelta a array para poder usar .map(), .filter(), etc.
-  const unicas = [...new Set(proyectos.value.map((p) => p.categoria))];
-  return ['Todos', ...unicas];
+  const conteo = new Map();
+  proyectos.value.forEach((p) => conteo.set(p.categoria, (conteo.get(p.categoria) || 0) + 1));
+  return [
+    { nombre: 'Todos', cantidad: proyectos.value.length },
+    ...[...conteo].map(([nombre, cantidad]) => ({ nombre, cantidad })),
+  ];
 });
 
-// ── Computed: proyectos filtrados según categoría seleccionada 
+// ── Proyectos filtrados según categoría seleccionada
 const proyectosFiltrados = computed(() => {
   if (filtroActivo.value === 'Todos') return proyectos.value;
   return proyectos.value.filter((p) => p.categoria === filtroActivo.value);
 });
 
-// ── Retraso de entrada escalonado para la galería (con tope) 
+// ── Retraso de entrada escalonado para la galería (con tope)
 function retrasoEntrada(indice) {
   return `${Math.min(indice * 70, 560)}ms`;
 }
-
-// onMounted acepta callbacks async. El await pausa la ejecución dentro del callback
-// pero no bloquea el render — Vue ya montó el componente y muestra el estado "loading".
-onMounted(async () => {
-  try {
-    const res = await fetch('/contenido.json');
-    // fetch() solo rechaza la promesa si hay error de red (sin conexión, CORS, etc.).
-    // Un 404 o 500 resuelve normalmente con res.ok = false, por eso hay que chequearlo a mano.
-    if (!res.ok) throw new Error(`Error HTTP ${res.status}: ${res.statusText}`);
-    const datos = await res.json(); // .json() también es async: parsea el body del response
-    proyectos.value = datos;
-  } catch (e) {
-    error.value = e.message || 'Error desconocido al cargar los proyectos.';
-  } finally {
-    // finally corre siempre, haya error o no — el lugar correcto para apagar el loading
-    loading.value = false;
-  }
-});
 </script>
 
 <template>
@@ -107,6 +89,31 @@ onMounted(async () => {
         </div>
       </section>
 
+      <section
+        id="proyectos"
+        class="container home-intro"
+        aria-label="Sobre mí"
+      >
+        <p class="home-intro__lead">
+          Mia Carini Rojo. Identidad de marca, interfaces y desarrollo web,
+          desde la <em>Tecnología Multimedial</em>.
+        </p>
+        <dl class="home-intro__meta">
+          <div>
+            <dt>Base</dt>
+            <dd>Buenos Aires</dd>
+          </div>
+          <div>
+            <dt>Estudio</dt>
+            <dd>UMAI</dd>
+          </div>
+          <div>
+            <dt>Proyectos</dt>
+            <dd>{{ String(proyectos.length).padStart(2, '0') }}</dd>
+          </div>
+        </dl>
+      </section>
+
       <div
         id="galeria"
         class="container"
@@ -117,13 +124,14 @@ onMounted(async () => {
         >
           <button
             v-for="cat in categorias"
-            :key="cat"
-            class="btn-glass home-filtros__btn"
-            :class="{ 'btn-glass--active': filtroActivo === cat }"
-            :aria-pressed="filtroActivo === cat"
-            @click="filtroActivo = cat"
+            :key="cat.nombre"
+            type="button"
+            class="home-filtros__btn"
+            :class="{ 'home-filtros__btn--activo': filtroActivo === cat.nombre }"
+            :aria-pressed="filtroActivo === cat.nombre"
+            @click="filtroActivo = cat.nombre"
           >
-            {{ cat }}
+            {{ cat.nombre }}<sup>{{ cat.cantidad }}</sup>
           </button>
         </nav>
 
@@ -401,38 +409,90 @@ onMounted(async () => {
   }
 }
 
+.home-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-4);
+  align-items: end;
+  padding-block: var(--space-5) var(--space-3);
+  border-bottom: 1px solid rgba(217, 222, 236, 0.12);
+  scroll-margin-top: 52px;
+}
+
+.home-intro__lead {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.6rem, 3.6vw, 3.1rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  max-width: 22ch;
+  color: var(--color-paper);
+}
+
+.home-intro__lead em {
+  font-style: italic;
+  color: var(--color-primary);
+}
+
+.home-intro__meta {
+  display: flex;
+  gap: var(--space-4);
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.home-intro__meta dt {
+  opacity: 0.5;
+}
+
+.home-intro__meta dd {
+  color: var(--color-paper);
+}
+
 .home-filtros {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-2);
-  padding-block: var(--space-4);
+  gap: var(--space-3);
+  padding-block: var(--space-3) var(--space-2);
 }
 
-/* Overrides editoriales sobre .btn-glass para este contexto */
 .home-filtros__btn {
-  border-radius: 0;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-  box-shadow: none;
-  border-color: rgba(217, 222, 236, 0.18);
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 1.8vw, 1.5rem);
+  letter-spacing: -0.01em;
+  color: var(--color-paper);
+  opacity: 0.4;
+  transition: opacity 240ms ease, color 240ms ease;
+}
+
+.home-filtros__btn sup {
+  font-family: var(--font-mono);
+  font-size: 0.45em;
+  margin-left: 0.25em;
+  vertical-align: 1.1em;
 }
 
 .home-filtros__btn:hover {
-  transform: none;
-  box-shadow: none;
-  background: rgba(217, 222, 236, 0.1);
+  opacity: 0.8;
 }
 
-.btn-glass--active.home-filtros__btn {
-  background: var(--color-primary);
-  color: #0a0a0a;
-  border-color: transparent;
-  box-shadow: none;
+.home-filtros__btn--activo,
+.home-filtros__btn--activo:hover {
+  opacity: 1;
+  font-style: italic;
+  color: var(--color-primary);
 }
 
-.btn-glass--active.home-filtros__btn:hover {
-  transform: none;
-  background: var(--color-primary);
+.home-filtros__btn:focus-visible {
+  outline: 1px solid var(--color-primary);
+  outline-offset: 4px;
 }
 
 .home-galeria {
@@ -442,7 +502,7 @@ onMounted(async () => {
 .home-galeria__grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: var(--space-1);
+  gap: var(--space-4) var(--space-2);
   align-items: start;
 }
 
@@ -527,12 +587,16 @@ onMounted(async () => {
     grid-column: span 1;
   }
 
+  .home-intro {
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+    padding-block: var(--space-4) var(--space-2);
+  }
+
   .home-filtros {
     flex-wrap: nowrap;
     overflow-x: auto;
-    overflow-y: hidden;
-    gap: 0.6rem;
-    padding-block: var(--space-3) var(--space-2);
+    gap: var(--space-2);
     scrollbar-width: none;
   }
 
@@ -544,7 +608,6 @@ onMounted(async () => {
     flex: 0 0 auto;
     white-space: nowrap;
   }
-
 }
 
 </style>

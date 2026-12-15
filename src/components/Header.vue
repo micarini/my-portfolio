@@ -4,6 +4,7 @@ import { useRoute } from 'vue-router';
 
 const navLinks = [
   { to: '/', label: 'Home' },
+  { to: '/#proyectos', label: 'Proyectos' },
 ];
 
 const route = useRoute();

@@ -131,8 +131,8 @@ onBeforeUnmount(() => { // cuando el componente se desmonta, quitamos los listen
             miacarinirojo@gmail.com
           </a>
           <p class="footer__bio">
-            Disponible para proyectos freelance y<br>
-            colaboraciones a partir de septiembre 2026.
+            Disponible para trabajo remoto part-time,<br>
+            proyectos freelance y colaboraciones.
           </p>
         </div>
 
